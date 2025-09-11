@@ -27,6 +27,7 @@ async def mention_all_text(event):
     if not isinstance(chat, Channel):
         await event.reply("This request only works in groups.")
         return
+    await event.delete()  # Удаление сообщения пользователя
     chat_id = chat.id
     bot = await event.client.get_me()
     bot_id = bot.id
@@ -38,6 +39,7 @@ async def mention_all_lightning_text(event):
     if not isinstance(chat, Channel):
         await event.reply("This request only works in groups.")
         return
+    await event.delete()  # Удаление сообщения пользователя
     chat_id = chat.id
     bot = await event.client.get_me()
     bot_id = bot.id

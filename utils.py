@@ -23,8 +23,8 @@ async def mention_all_users(client, chat_id, bot_id, event, use_lightning_format
         # Формируем сообщение с упоминаниями всех пользователей
         text = (
             "Важное оповещение!\n" +
-            f"От: {user_name}\n" +
-            f"Сообщение: {event.raw_text.replace("@everyone ", "")}\n" +
+            f"От: {user_who_sent.first_name} {user_who_sent.last_name} (@{user_name})\n" +
+            f"Сообщение: {event.raw_text.replace("@all ", "")}\n" +
             " ".join(mentions)
         )
         await client.send_message(chat_id, text)
@@ -32,7 +32,7 @@ async def mention_all_users(client, chat_id, bot_id, event, use_lightning_format
         # Формат сообщения \"молния\" с дублированием
         text = (
             "⚡️Важное оповещение⚡️\n" +
-            f"От: {user_name}\n" +
+            f"От: {user_who_sent.first_name} {user_who_sent.last_name} (@{user_name})\n" +
             f"Сообщение: {event.raw_text.replace("@everyone ", "")}\n" +
             " ".join(mentions)
         )
